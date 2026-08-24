@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "release": {
+    "productVersion": "0.1.0",
+    "backendRelease": "v0.4.0",
+    "backendCommit": "4ff94afc860109e683c56c3acffedb8a6c233e03",
+    "backendSourceSnapshotSha256": "df03dff119034858ec0a25b1171226ff3539d015318c15b5a2359eab49118dcf",
+    "generatedAt": "2026-08-24T00:00:00.000Z",
+    "generator": "managed-oss-cloud/scripts/generate-product-repositories.mjs"
+  },
+  "product": {
+    "slug": "ledgerline-operations",
+    "command": "ledgerline-operations",
+    "mcpPrefix": "ledgerline_operations",
+    "environmentPrefix": "LEDGERLINE_OPERATIONS",
+    "name": "Ledgerline Operations",
+    "tagline": "Orders, invoices, journal previews, payments, and explainable operating variance in one ledger.",
+    "repository": "https://github.com/rohanarun/ledgerline-operations",
+    "license": "MIT",
+    "accent": "#fb8c75",
+    "accentDark": "#9e4230"
+  },
+  "module": {
+    "id": "operations",
+    "category": "Business operations",
+    "description": "Parties, priced items, immutable order and invoice snapshots, balanced journals, payment receipts, and cited variance explanations.",
+    "minimumHostedPlan": "fleet",
+    "resourceClass": "accelerated",
+    "recordTypes": [
+      "party",
+      "item",
+      "order",
+      "invoice",
+      "journal",
+      "payment",
+      "premium-ai-request-audit",
+      "premium-command-receipt"
+    ],
+    "aiCapabilities": [
+      "explain operational variance without posting accounting facts"
+    ]
+  },
+  "backend": {
+    "defaultUrl": "https://cloud.getsupers.com",
+    "workspaceEndpoint": "/api/suite/workspace",
+    "actionEndpointPattern": "/api/suite/modules/operations/actions/{actionId}",
+    "authentication": "Bearer API token",
+    "databaseBoundary": "All shared database access and tenant isolation remain behind the managed-oss-cloud API."
+  },
+  "cleanRoom": {
+    "statement": "Original clean-room implementation of the business operations software category, designed and written independently.",
+    "sourceBoundary": "Public category behavior informed requirements; implementation and product identity are original."
+  },
+  "actions": [
+    {
+      "id": "party-create",
+      "moduleId": "operations",
+      "title": "Create business party",
+      "description": "Create a customer or supplier without embedding provider credentials.",
+      "operation": "command",
+      "requiredFields": [
+        "name",
+        "kind",
+        "currency",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "currency",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Party name.",
+            "maxLength": 240
+          },
+          "kind": {
+            "type": "string",
+            "description": "Party kind.",
+            "enum": [
+              "customer",
+              "supplier"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "operations_party_create",
+      "cliExample": "supersuite action operations party-create '<json-input>'",
+      "risk": "medium",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": true,
+      "backendMcpToolName": "operations_party_create",
+      "productMcpToolName": "ledgerline_operations_party_create",
+      "productCliExample": "ledgerline-operations action party-create '{\"name\":\"Sample name\",\"kind\":\"customer\",\"currency\":\"USD\",\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "name": "Sample name",
+        "kind": "customer",
+        "currency": "USD",
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "item-create",
+      "moduleId": "operations",
+      "title": "Create catalog item",
+      "description": "Create a sellable or purchasable item with integer-minor-unit pricing.",
+      "operation": "command",
+      "requiredFields": [
+        "sku",
+        "name",
+        "currency",
+        "unitPriceMinor",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "sku",
+          "name",
+          "currency",
+          "unitPriceMinor",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "Stable SKU.",
+            "pattern": "^[A-Za-z0-9._-]{2,80}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "Item name.",
+            "maxLength": 240
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "unitPriceMinor": {
+            "type": "integer",
+            "description": "Price in integer minor units.",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "operations_item_create",
+      "cliExample": "supersuite action operations item-create '<json-input>'",
+      "risk": "medium",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": true,
+      "backendMcpToolName": "operations_item_create",
+      "productMcpToolName": "ledgerline_operations_item_create",
+      "productCliExample": "ledgerline-operations action item-create '{\"sku\":\"sample-key-0001\",\"name\":\"Sample name\",\"currency\":\"USD\",\"unitPriceMinor\":0,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "sku": "sample-key-0001",
+        "name": "Sample name",
+        "currency": "USD",
+        "unitPriceMinor": 0,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "order-create",
+      "moduleId": "operations",
+      "title": "Create snapshotted order",
+      "description": "Create an order from exact catalog facts using integer quantity and minor units.",
+      "operation": "command",
+      "requiredFields": [
+        "partyId",
+        "currency",
+        "lines",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "partyId",
+          "currency",
+          "lines",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "partyId": {
+            "type": "string",
+            "description": "Customer party ID.",
+            "format": "uuid"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO currency.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "lines": {
+            "type": "array",
+            "description": "Order lines: {itemId, quantity}.",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 200
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "operations_order_create",
+      "cliExample": "supersuite action operations order-create '<json-input>'",
+      "risk": "high",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": true,
+      "backendMcpToolName": "operations_order_create",
+      "productMcpToolName": "ledgerline_operations_order_create",
+      "productCliExample": "ledgerline-operations action order-create '{\"partyId\":\"00000000-0000-4000-8000-000000000001\",\"currency\":\"USD\",\"lines\":[{}],\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "partyId": "00000000-0000-4000-8000-000000000001",
+        "currency": "USD",
+        "lines": [
+          {}
+        ],
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "invoice-draft",
+      "moduleId": "operations",
+      "title": "Draft immutable invoice",
+      "description": "Draft an invoice from an exact order snapshot without issuing or delivering it.",
+      "operation": "command",
+      "requiredFields": [
+        "orderId",
+        "issueAt",
+        "dueAt",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "orderId",
+          "issueAt",
+          "dueAt",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "description": "Order ID.",
+            "format": "uuid"
+          },
+          "issueAt": {
+            "type": "string",
+            "description": "Issue date-time.",
+            "format": "date-time"
+          },
+          "dueAt": {
+            "type": "string",
+            "description": "Due date-time.",
+            "format": "date-time"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "operations_invoice_draft",
+      "cliExample": "supersuite action operations invoice-draft '<json-input>'",
+      "risk": "high",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": true,
+      "backendMcpToolName": "operations_invoice_draft",
+      "productMcpToolName": "ledgerline_operations_invoice_draft",
+      "productCliExample": "ledgerline-operations action invoice-draft '{\"orderId\":\"00000000-0000-4000-8000-000000000001\",\"issueAt\":\"2026-09-01T12:00:00.000Z\",\"dueAt\":\"2026-09-01T12:00:00.000Z\",\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "orderId": "00000000-0000-4000-8000-000000000001",
+        "issueAt": "2026-09-01T12:00:00.000Z",
+        "dueAt": "2026-09-01T12:00:00.000Z",
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "invoice-issue",
+      "moduleId": "operations",
+      "title": "Issue approved invoice",
+      "description": "Open the exact content-addressed invoice for payment without delivering it to an external recipient.",
+      "operation": "command",
+      "requiredFields": [
+        "invoiceId",
+        "contentHash",
+        "dryRun",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "invoiceId",
+          "contentHash",
+          "dryRun",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "description": "Draft invoice ID.",
+            "format": "uuid"
+          },
+          "contentHash": {
+            "type": "string",
+            "description": "Exact invoice SHA-256 hash.",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "approval": {
+            "type": "object",
+            "description": "Explicit single-use human approval: {approved:true, approvedBy, approvedAt, decisionId, reason}. decisionId must uniquely identify this exact reviewed decision."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "When true, validate and return a receipt without applying the mutation or external effect."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "operations_invoice_issue",
+      "cliExample": "supersuite action operations invoice-issue '<json-input>'",
+      "risk": "critical",
+      "destructive": false,
+      "externalEffect": "accounting",
+      "idempotent": true,
+      "backendMcpToolName": "operations_invoice_issue",
+      "productMcpToolName": "ledgerline_operations_invoice_issue",
+      "productCliExample": "ledgerline-operations action invoice-issue '{\"invoiceId\":\"00000000-0000-4000-8000-000000000001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "invoiceId": "00000000-0000-4000-8000-000000000001",
+        "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dryRun": false,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "journal-preview",
+      "moduleId": "operations",
+      "title": "Preview balanced journal",
+      "description": "Validate double-entry balance and freeze a posting hash without writing a ledger fact.",
+      "operation": "read",
+      "requiredFields": [
+        "currency",
+        "period",
+        "memo",
+        "entries"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "currency",
+          "period",
+          "memo",
+          "entries"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "ISO currency.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "period": {
+            "type": "string",
+            "description": "Accounting period YYYY-MM.",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "memo": {
+            "type": "string",
+            "description": "Journal memo.",
+            "maxLength": 1000
+          },
+          "entries": {
+            "type": "array",
+            "description": "Entries: {account,debitMinor,creditMinor}.",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "read",
+      "mcpToolName": "operations_journal_preview",
+      "cliExample": "supersuite action operations journal-preview '<json-input>'",
+      "risk": "high",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": false,
+      "backendMcpToolName": "operations_journal_preview",
+      "productMcpToolName": "ledgerline_operations_journal_preview",
+      "productCliExample": "ledgerline-operations action journal-preview '{\"currency\":\"USD\",\"period\":\"2026-09\",\"memo\":\"Sample memo\",\"entries\":[{}]}'",
+      "exampleInput": {
+        "currency": "USD",
+        "period": "2026-09",
+        "memo": "Sample memo",
+        "entries": [
+          {}
+        ]
+      }
+    },
+    {
+      "id": "journal-post",
+      "moduleId": "operations",
+      "title": "Post approved balanced journal",
+      "description": "Persist the exact previewed balanced journal as an immutable accounting fact.",
+      "operation": "command",
+      "requiredFields": [
+        "currency",
+        "period",
+        "memo",
+        "entries",
+        "previewHash",
+        "dryRun",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "currency",
+          "period",
+          "memo",
+          "entries",
+          "previewHash",
+          "dryRun",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "ISO currency.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "period": {
+            "type": "string",
+            "description": "Accounting period YYYY-MM.",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "memo": {
+            "type": "string",
+            "description": "Journal memo.",
+            "maxLength": 1000
+          },
+          "entries": {
+            "type": "array",
+            "description": "Entries: {account,debitMinor,creditMinor}.",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 200
+          },
+          "previewHash": {
+            "type": "string",
+            "description": "Exact preview SHA-256 hash.",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "approval": {
+            "type": "object",
+            "description": "Explicit single-use human approval: {approved:true, approvedBy, approvedAt, decisionId, reason}. decisionId must uniquely identify this exact reviewed decision."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "When true, validate and return a receipt without applying the mutation or external effect."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "operations_journal_post",
+      "cliExample": "supersuite action operations journal-post '<json-input>'",
+      "risk": "critical",
+      "destructive": false,
+      "externalEffect": "accounting",
+      "idempotent": true,
+      "backendMcpToolName": "operations_journal_post",
+      "productMcpToolName": "ledgerline_operations_journal_post",
+      "productCliExample": "ledgerline-operations action journal-post '{\"currency\":\"USD\",\"period\":\"2026-09\",\"memo\":\"Sample memo\",\"entries\":[{}],\"previewHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "currency": "USD",
+        "period": "2026-09",
+        "memo": "Sample memo",
+        "entries": [
+          {}
+        ],
+        "previewHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dryRun": false,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "payment-record",
+      "moduleId": "operations",
+      "title": "Record approved payment fact",
+      "description": "Append an idempotent payment and recompute invoice balance in integer minor units.",
+      "operation": "command",
+      "requiredFields": [
+        "invoiceId",
+        "amountMinor",
+        "currency",
+        "reference",
+        "dryRun",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "invoiceId",
+          "amountMinor",
+          "currency",
+          "reference",
+          "dryRun",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "description": "Invoice ID.",
+            "format": "uuid"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "description": "Amount in integer minor units.",
+            "minimum": 1,
+            "maximum": 1000000000000
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO currency.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "reference": {
+            "type": "string",
+            "description": "External reference, never a credential.",
+            "maxLength": 240
+          },
+          "approval": {
+            "type": "object",
+            "description": "Explicit single-use human approval: {approved:true, approvedBy, approvedAt, decisionId, reason}. decisionId must uniquely identify this exact reviewed decision."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "When true, validate and return a receipt without applying the mutation or external effect."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "operations_payment_record",
+      "cliExample": "supersuite action operations payment-record '<json-input>'",
+      "risk": "critical",
+      "destructive": false,
+      "externalEffect": "accounting",
+      "idempotent": true,
+      "backendMcpToolName": "operations_payment_record",
+      "productMcpToolName": "ledgerline_operations_payment_record",
+      "productCliExample": "ledgerline-operations action payment-record '{\"invoiceId\":\"00000000-0000-4000-8000-000000000001\",\"amountMinor\":1,\"currency\":\"USD\",\"reference\":\"Sample reference\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "invoiceId": "00000000-0000-4000-8000-000000000001",
+        "amountMinor": 1,
+        "currency": "USD",
+        "reference": "Sample reference",
+        "dryRun": false,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "variance-explain",
+      "moduleId": "operations",
+      "title": "Queue cited variance explanation",
+      "description": "Queue a non-posting explanation grounded in selected records under the host-configured model policy; modelId is only an optional exact assertion.",
+      "operation": "ai",
+      "requiredFields": [
+        "question",
+        "evidenceIds",
+        "promptVersion",
+        "dryRun",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "question",
+          "evidenceIds",
+          "promptVersion",
+          "dryRun",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "Variance question.",
+            "maxLength": 4000
+          },
+          "evidenceIds": {
+            "type": "array",
+            "description": "Tenant-owned record IDs that ground the requested output.",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 200
+          },
+          "promptVersion": {
+            "type": "string",
+            "description": "Immutable prompt policy version used for this request.",
+            "pattern": "^[A-Za-z0-9._:-]{3,120}$"
+          },
+          "modelId": {
+            "type": "string",
+            "description": "Optional exact assertion of the host-configured model policy. Omit it to use the trusted host policy; it never selects a caller-controlled model or carries a secret.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "approval": {
+            "type": "object",
+            "description": "Explicit single-use human approval: {approved:true, approvedBy, approvedAt, decisionId, reason}. decisionId must uniquely identify this exact reviewed decision."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "When true, validate and return a receipt without applying the mutation or external effect."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "ai",
+      "mcpToolName": "operations_variance_explain",
+      "cliExample": "supersuite action operations variance-explain '<json-input>'",
+      "risk": "high",
+      "destructive": false,
+      "externalEffect": "model",
+      "idempotent": true,
+      "backendMcpToolName": "operations_variance_explain",
+      "productMcpToolName": "ledgerline_operations_variance_explain",
+      "productCliExample": "ledgerline-operations action variance-explain '{\"question\":\"Sample question\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"promptVersion\":\"sample-key-0001\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "question": "Sample question",
+        "evidenceIds": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "promptVersion": "sample-key-0001",
+        "dryRun": false,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    }
+  ]
+}
