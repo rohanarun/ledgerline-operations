@@ -1,6 +1,6 @@
 {
   "name": "@managed-oss/ledgerline-operations",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Orders, invoices, journal previews, payments, and explainable operating variance in one ledger.",
   "type": "module",
   "license": "MIT",
