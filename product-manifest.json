@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "release": {
-    "productVersion": "0.1.0",
-    "backendRelease": "v0.4.0",
-    "backendCommit": "4ff94afc860109e683c56c3acffedb8a6c233e03",
-    "backendSourceSnapshotSha256": "df03dff119034858ec0a25b1171226ff3539d015318c15b5a2359eab49118dcf",
+    "productVersion": "0.2.0",
+    "backendRelease": "v0.4.2",
+    "backendCommit": "20c4a704c77cbbbff1da995e1d91b937625a8aa4",
+    "backendSourceSnapshotSha256": "d0b7b1079d4924eb7369c788a979a707d45bb63470290e6ac33ee5662d78f69f",
     "generatedAt": "2026-08-24T00:00:00.000Z",
     "generator": "managed-oss-cloud/scripts/generate-product-repositories.mjs"
   },
@@ -50,6 +50,182 @@
   "cleanRoom": {
     "statement": "Original clean-room implementation of the business operations software category, designed and written independently.",
     "sourceBoundary": "Public category behavior informed requirements; implementation and product identity are original."
+  },
+  "experience": {
+    "releaseBoundary": "Complete for every typed action declared by this product manifest; it does not claim feature parity with unrelated third-party products.",
+    "headline": "Orders",
+    "primaryActionId": "party-create",
+    "quickActionIds": [
+      "party-create",
+      "item-create",
+      "order-create",
+      "invoice-draft"
+    ],
+    "navigation": [
+      "Overview",
+      "Records",
+      "Workflows",
+      "AI assistance",
+      "Settings"
+    ],
+    "workflowGroups": [
+      {
+        "name": "Create and capture",
+        "actionIds": [
+          "party-create",
+          "item-create",
+          "order-create",
+          "invoice-draft",
+          "invoice-issue",
+          "payment-record"
+        ]
+      },
+      {
+        "name": "Review and approve",
+        "actionIds": [
+          "journal-preview",
+          "journal-post"
+        ]
+      },
+      {
+        "name": "AI assistance",
+        "actionIds": [
+          "variance-explain"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Typed actions",
+        "value": 9
+      },
+      {
+        "label": "Record types",
+        "value": 8
+      },
+      {
+        "label": "AI workflows",
+        "value": 1
+      },
+      {
+        "label": "Review gates",
+        "value": 2
+      }
+    ],
+    "sampleRecords": [
+      {
+        "id": "demo-operations-01",
+        "moduleId": "operations",
+        "recordType": "party",
+        "title": "Party Launch",
+        "state": "active",
+        "createdAt": "2026-08-18T13:30:00.000Z",
+        "updatedAt": "2026-08-25T13:15:00.000Z",
+        "data": {
+          "owner": "Operations",
+          "evidenceStatus": "verified",
+          "nextStep": "Create business party"
+        }
+      },
+      {
+        "id": "demo-operations-02",
+        "moduleId": "operations",
+        "recordType": "item",
+        "title": "Item Operations",
+        "state": "in review",
+        "createdAt": "2026-08-19T13:30:00.000Z",
+        "updatedAt": "2026-08-25T12:15:00.000Z",
+        "data": {
+          "owner": "Product",
+          "evidenceStatus": "current",
+          "nextStep": "Create catalog item"
+        }
+      },
+      {
+        "id": "demo-operations-03",
+        "moduleId": "operations",
+        "recordType": "order",
+        "title": "Order Evidence",
+        "state": "ready",
+        "createdAt": "2026-08-20T13:30:00.000Z",
+        "updatedAt": "2026-08-25T11:15:00.000Z",
+        "data": {
+          "owner": "Operations",
+          "evidenceStatus": "current",
+          "nextStep": "Create snapshotted order"
+        }
+      },
+      {
+        "id": "demo-operations-04",
+        "moduleId": "operations",
+        "recordType": "invoice",
+        "title": "Invoice Review",
+        "state": "scheduled",
+        "createdAt": "2026-08-21T13:30:00.000Z",
+        "updatedAt": "2026-08-25T10:15:00.000Z",
+        "data": {
+          "owner": "Product",
+          "evidenceStatus": "verified",
+          "nextStep": "Draft immutable invoice"
+        }
+      },
+      {
+        "id": "demo-operations-05",
+        "moduleId": "operations",
+        "recordType": "journal",
+        "title": "Journal Pilot",
+        "state": "draft",
+        "createdAt": "2026-08-22T13:30:00.000Z",
+        "updatedAt": "2026-08-25T09:15:00.000Z",
+        "data": {
+          "owner": "Operations",
+          "evidenceStatus": "current",
+          "nextStep": "Issue approved invoice"
+        }
+      },
+      {
+        "id": "demo-operations-06",
+        "moduleId": "operations",
+        "recordType": "payment",
+        "title": "Payment Archive",
+        "state": "complete",
+        "createdAt": "2026-08-23T13:30:00.000Z",
+        "updatedAt": "2026-08-25T08:15:00.000Z",
+        "data": {
+          "owner": "Product",
+          "evidenceStatus": "current",
+          "nextStep": "Preview balanced journal"
+        }
+      },
+      {
+        "id": "demo-operations-07",
+        "moduleId": "operations",
+        "recordType": "premium-ai-request-audit",
+        "title": "Premium Ai Request Audit Launch",
+        "state": "active",
+        "createdAt": "2026-08-24T13:30:00.000Z",
+        "updatedAt": "2026-08-25T07:15:00.000Z",
+        "data": {
+          "owner": "Operations",
+          "evidenceStatus": "verified",
+          "nextStep": "Post approved balanced journal"
+        }
+      },
+      {
+        "id": "demo-operations-08",
+        "moduleId": "operations",
+        "recordType": "premium-command-receipt",
+        "title": "Premium Command Receipt Operations",
+        "state": "in review",
+        "createdAt": "2026-08-25T13:30:00.000Z",
+        "updatedAt": "2026-08-25T06:15:00.000Z",
+        "data": {
+          "owner": "Product",
+          "evidenceStatus": "current",
+          "nextStep": "Record approved payment fact"
+        }
+      }
+    ]
   },
   "actions": [
     {
@@ -109,12 +285,12 @@
       "idempotent": true,
       "backendMcpToolName": "operations_party_create",
       "productMcpToolName": "ledgerline_operations_party_create",
-      "productCliExample": "ledgerline-operations action party-create '{\"name\":\"Sample name\",\"kind\":\"customer\",\"currency\":\"USD\",\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "ledgerline-operations action party-create '{\"name\":\"Sample name\",\"kind\":\"customer\",\"currency\":\"USD\",\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
         "name": "Sample name",
         "kind": "customer",
         "currency": "USD",
-        "idempotencyKey": "generated.sample-key-0001"
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -179,13 +355,13 @@
       "idempotent": true,
       "backendMcpToolName": "operations_item_create",
       "productMcpToolName": "ledgerline_operations_item_create",
-      "productCliExample": "ledgerline-operations action item-create '{\"sku\":\"sample-key-0001\",\"name\":\"Sample name\",\"currency\":\"USD\",\"unitPriceMinor\":0,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "ledgerline-operations action item-create '{\"sku\":\"sample-ref\",\"name\":\"Sample name\",\"currency\":\"USD\",\"unitPriceMinor\":1,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "sku": "sample-key-0001",
+        "sku": "sample-ref",
         "name": "Sample name",
         "currency": "USD",
-        "unitPriceMinor": 0,
-        "idempotencyKey": "generated.sample-key-0001"
+        "unitPriceMinor": 1,
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -245,14 +421,14 @@
       "idempotent": true,
       "backendMcpToolName": "operations_order_create",
       "productMcpToolName": "ledgerline_operations_order_create",
-      "productCliExample": "ledgerline-operations action order-create '{\"partyId\":\"00000000-0000-4000-8000-000000000001\",\"currency\":\"USD\",\"lines\":[{}],\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "ledgerline-operations action order-create '{\"partyId\":\"00000000-0000-4000-8000-000000000000\",\"currency\":\"USD\",\"lines\":[{}],\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "partyId": "00000000-0000-4000-8000-000000000001",
+        "partyId": "00000000-0000-4000-8000-000000000000",
         "currency": "USD",
         "lines": [
           {}
         ],
-        "idempotencyKey": "generated.sample-key-0001"
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -309,12 +485,12 @@
       "idempotent": true,
       "backendMcpToolName": "operations_invoice_draft",
       "productMcpToolName": "ledgerline_operations_invoice_draft",
-      "productCliExample": "ledgerline-operations action invoice-draft '{\"orderId\":\"00000000-0000-4000-8000-000000000001\",\"issueAt\":\"2026-09-01T12:00:00.000Z\",\"dueAt\":\"2026-09-01T12:00:00.000Z\",\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "ledgerline-operations action invoice-draft '{\"orderId\":\"00000000-0000-4000-8000-000000000000\",\"issueAt\":\"2030-01-01T12:00:00Z\",\"dueAt\":\"2030-01-01T12:00:00Z\",\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "orderId": "00000000-0000-4000-8000-000000000001",
-        "issueAt": "2026-09-01T12:00:00.000Z",
-        "dueAt": "2026-09-01T12:00:00.000Z",
-        "idempotencyKey": "generated.sample-key-0001"
+        "orderId": "00000000-0000-4000-8000-000000000000",
+        "issueAt": "2030-01-01T12:00:00Z",
+        "dueAt": "2030-01-01T12:00:00Z",
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -374,12 +550,12 @@
       "idempotent": true,
       "backendMcpToolName": "operations_invoice_issue",
       "productMcpToolName": "ledgerline_operations_invoice_issue",
-      "productCliExample": "ledgerline-operations action invoice-issue '{\"invoiceId\":\"00000000-0000-4000-8000-000000000001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "ledgerline-operations action invoice-issue '{\"invoiceId\":\"00000000-0000-4000-8000-000000000000\",\"contentHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"dryRun\":true,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "invoiceId": "00000000-0000-4000-8000-000000000001",
-        "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "dryRun": false,
-        "idempotencyKey": "generated.sample-key-0001"
+        "invoiceId": "00000000-0000-4000-8000-000000000000",
+        "contentHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "dryRun": true,
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -439,10 +615,10 @@
       "idempotent": false,
       "backendMcpToolName": "operations_journal_preview",
       "productMcpToolName": "ledgerline_operations_journal_preview",
-      "productCliExample": "ledgerline-operations action journal-preview '{\"currency\":\"USD\",\"period\":\"2026-09\",\"memo\":\"Sample memo\",\"entries\":[{}]}'",
+      "productCliExample": "ledgerline-operations action journal-preview '{\"currency\":\"USD\",\"period\":\"2030-01\",\"memo\":\"Sample memo\",\"entries\":[{}]}'",
       "exampleInput": {
         "currency": "USD",
-        "period": "2026-09",
+        "period": "2030-01",
         "memo": "Sample memo",
         "entries": [
           {}
@@ -530,17 +706,17 @@
       "idempotent": true,
       "backendMcpToolName": "operations_journal_post",
       "productMcpToolName": "ledgerline_operations_journal_post",
-      "productCliExample": "ledgerline-operations action journal-post '{\"currency\":\"USD\",\"period\":\"2026-09\",\"memo\":\"Sample memo\",\"entries\":[{}],\"previewHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "ledgerline-operations action journal-post '{\"currency\":\"USD\",\"period\":\"2030-01\",\"memo\":\"Sample memo\",\"entries\":[{}],\"previewHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"dryRun\":true,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
         "currency": "USD",
-        "period": "2026-09",
+        "period": "2030-01",
         "memo": "Sample memo",
         "entries": [
           {}
         ],
-        "previewHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "dryRun": false,
-        "idempotencyKey": "generated.sample-key-0001"
+        "previewHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "dryRun": true,
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -615,14 +791,14 @@
       "idempotent": true,
       "backendMcpToolName": "operations_payment_record",
       "productMcpToolName": "ledgerline_operations_payment_record",
-      "productCliExample": "ledgerline-operations action payment-record '{\"invoiceId\":\"00000000-0000-4000-8000-000000000001\",\"amountMinor\":1,\"currency\":\"USD\",\"reference\":\"Sample reference\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "ledgerline-operations action payment-record '{\"invoiceId\":\"00000000-0000-4000-8000-000000000000\",\"amountMinor\":1,\"currency\":\"USD\",\"reference\":\"Sample reference\",\"dryRun\":true,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "invoiceId": "00000000-0000-4000-8000-000000000001",
+        "invoiceId": "00000000-0000-4000-8000-000000000000",
         "amountMinor": 1,
         "currency": "USD",
         "reference": "Sample reference",
-        "dryRun": false,
-        "idempotencyKey": "generated.sample-key-0001"
+        "dryRun": true,
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -699,15 +875,15 @@
       "idempotent": true,
       "backendMcpToolName": "operations_variance_explain",
       "productMcpToolName": "ledgerline_operations_variance_explain",
-      "productCliExample": "ledgerline-operations action variance-explain '{\"question\":\"Sample question\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"promptVersion\":\"sample-key-0001\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "ledgerline-operations action variance-explain '{\"question\":\"Sample question\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000000\"],\"promptVersion\":\"policy-v1\",\"dryRun\":true,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
         "question": "Sample question",
         "evidenceIds": [
-          "00000000-0000-4000-8000-000000000001"
+          "00000000-0000-4000-8000-000000000000"
         ],
-        "promptVersion": "sample-key-0001",
-        "dryRun": false,
-        "idempotencyKey": "generated.sample-key-0001"
+        "promptVersion": "policy-v1",
+        "dryRun": true,
+        "idempotencyKey": "request.sample-0001"
       }
     }
   ]
