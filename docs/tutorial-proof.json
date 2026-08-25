@@ -1,0 +1,169 @@
+{
+  "schema": "managed-oss-functional-tutorial.v1",
+  "product": {
+    "slug": "ledgerline-operations",
+    "name": "Ledgerline Operations",
+    "moduleId": "operations",
+    "version": "0.3.1",
+    "manifestSha256": "b0016154c795bc7f3f52f69313c8b3db4dce59914e10eebcfd68f8086300cf51"
+  },
+  "backend": {
+    "release": "v0.4.4",
+    "commit": "148abce99b91d8b9fdc8aa41c3f0eba283796db4"
+  },
+  "testedAt": "2026-08-25T21:56:56.409Z",
+  "browser": {
+    "engine": "Chromium",
+    "version": "151.0.7922.174",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "functionalProof": {
+    "action": {
+      "id": "party-create",
+      "title": "Create business party",
+      "httpStatus": 200
+    },
+    "record": {
+      "id": "543cd4fb-62f9-4023-a2a4-f0dcb5295c6d",
+      "recordType": "party",
+      "title": "Ledgerline Operations tutorial workspace",
+      "state": "active"
+    },
+    "detail": {
+      "httpStatus": 200,
+      "matched": true
+    },
+    "assertions": [
+      "browser-authenticated-real-backend",
+      "guided-form-submitted",
+      "action-http-200",
+      "durable-record-returned",
+      "record-detail-http-200",
+      "exact-record-reopened-in-ui"
+    ]
+  },
+  "timeline": [
+    {
+      "stepId": "overview",
+      "observedLabel": "Meet Ledgerline Operations",
+      "observedFact": "Open the real Ledgerline Operations workspace and identify its core workflow.",
+      "startMs": 0,
+      "endMs": 2250
+    },
+    {
+      "stepId": "connect",
+      "observedLabel": "Connect the workspace",
+      "observedFact": "Authenticate this browser to the isolated shared backend and load durable records.",
+      "startMs": 2250,
+      "endMs": 5375
+    },
+    {
+      "stepId": "configure",
+      "observedLabel": "Create business party",
+      "observedFact": "Complete the guided, contract-validated form for the product's primary workflow.",
+      "startMs": 5375,
+      "endMs": 7875
+    },
+    {
+      "stepId": "execute",
+      "observedLabel": "Run the real workflow",
+      "observedFact": "Submit the action to the shared backend and require a successful durable result.",
+      "startMs": 7875,
+      "endMs": 10375
+    },
+    {
+      "stepId": "inspect",
+      "observedLabel": "Inspect the saved record",
+      "observedFact": "Search the product record view and reopen the exact record returned by the workflow.",
+      "startMs": 10375,
+      "endMs": 17000
+    }
+  ],
+  "explanation": {
+    "title": "Creating a Business Party in Ledgerline Operations",
+    "summary": "Connect to your Ledgerline Operations workspace, configure and execute the Create business party workflow, and verify the resulting durable record.",
+    "cues": [
+      {
+        "stepId": "overview",
+        "startMs": 0,
+        "endMs": 2250,
+        "label": "Explore Ledgerline Operations",
+        "subtitle": "Access the workspace overview and review available typed operations."
+      },
+      {
+        "stepId": "connect",
+        "startMs": 2250,
+        "endMs": 5375,
+        "label": "Connect workspace",
+        "subtitle": "Connect the browser to the shared backend to authenticate and load records."
+      },
+      {
+        "stepId": "configure",
+        "startMs": 5375,
+        "endMs": 7875,
+        "label": "Configure business party",
+        "subtitle": "Fill in the required party name, kind, currency, and idempotency key."
+      },
+      {
+        "stepId": "execute",
+        "startMs": 7875,
+        "endMs": 10375,
+        "label": "Run workflow",
+        "subtitle": "Submit the creation command and inspect the workflow result output."
+      },
+      {
+        "stepId": "inspect",
+        "startMs": 10375,
+        "endMs": 17000,
+        "label": "Inspect saved record",
+        "subtitle": "Locate and open the active party record created in the durable records view."
+      }
+    ],
+    "generation": {
+      "provider": "OpenRouter",
+      "model": "google/gemini-3.7-flash",
+      "requestedModel": "google/gemini-3.7-flash",
+      "responseModel": "google/gemini-3.7-flash",
+      "responseId": "gen-1787695011-Bd8yZUTgsCAYoA1zq0qQ",
+      "responseCreatedAt": "2026-08-25T21:56:51.000Z",
+      "input": {
+        "rawVideoSha256": "f9886995099fb2bae1426f66b435c12730a6c6261e9754497981eb527b5084c2",
+        "workflowFactsSha256": "84bdf5e0a5dd20585cf2244ee76b13574e07c5abbb6f60703827bcab18384d90"
+      },
+      "usage": {
+        "promptTokens": 1566,
+        "completionTokens": 869,
+        "totalTokens": 2435
+      }
+    }
+  },
+  "video": {
+    "raw": {
+      "sha256": "f9886995099fb2bae1426f66b435c12730a6c6261e9754497981eb527b5084c2",
+      "codec": "h264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 17,
+      "sizeBytes": 354428
+    },
+    "final": {
+      "file": "docs/tutorial.mp4",
+      "sha256": "3da0ba646d02ce45d933162ddf66a1dcff7d8ef90fcbf7e5a1f7f2046abe58ec",
+      "codec": "h264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 17,
+      "sizeBytes": 375284
+    },
+    "subtitles": {
+      "file": "docs/tutorial.srt",
+      "sha256": "2cb06952f1895dae89ca33e030786970fdeb1e84f351d4f3c712ff02274f131e",
+      "format": "SubRip"
+    },
+    "overlaysBurnedIn": true,
+    "silent": true
+  }
+}
